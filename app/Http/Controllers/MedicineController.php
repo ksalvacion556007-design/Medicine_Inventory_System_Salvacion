@@ -17,7 +17,7 @@ class MedicineController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'med_name' => 'required',
+            'medicine_name' => 'required',
             'generic_name' => 'required',
             'category' => 'required',
             'quantity' => 'required|integer',
@@ -34,7 +34,7 @@ class MedicineController extends Controller
     public function update(Request $request, Medicine $medicine)
     {
         $request->validate([
-            'med_name' => 'required',
+            'medicine_name' => 'required',
             'generic_name' => 'required',
             'category' => 'required',
             'quantity' => 'required|integer',

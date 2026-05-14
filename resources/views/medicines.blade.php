@@ -89,7 +89,7 @@
 
                     <tr>
 
-                        <td>{{ $medicine->med_name }}</td>
+                        <td>{{ $medicine->medicine_name }}</td>
 
                         <td>{{ $medicine->generic_name }}</td>
 
@@ -162,9 +162,9 @@
                                             <label>Medicine Name</label>
 
                                             <input type="text"
-                                                   name="med_name"
+                                                   name="medicine_name"
                                                    class="form-control"
-                                                   value="{{ $medicine->med_name }}"
+                                                   value="{{ $medicine->medicine_name }}"
                                                    required>
 
                                         </div>
@@ -184,6 +184,9 @@
                                         <div class="mb-3">
 
                                             <label>Category</label>
+
+                                            <input type="text"
+                                                   name="category"
                                                    class="form-control"
                                                    value="{{ $medicine->category }}"
                                                    required>
@@ -229,9 +232,6 @@
                                                        class="form-control"
                                                        value="{{ $medicine->price }}"
                                                        required>
-
-                                                <span class="input-group-text">₱</span>
-
                                             </div>
 
                                         </div>
@@ -240,29 +240,20 @@
 
                                             <label>Status</label>
 
-                                            <textarea name="status"
-                                                      class="form-control">{{ $medicine->status }}</textarea>
-
-                                        </div>
-
-                                        <div class="mb-3">
-
-                                            <label>Availability</label>
-
                                             <select name="status" class="form-control">
 
                                                 <option value="Expired"
-                                                    {{ $medicine->availability == 'Expired' ? 'selected' : '' }}>
+                                                    {{ $medicine->status == 'Expired' ? 'selected' : '' }}>
                                                     Expired
                                                 </option>
 
                                                 <option value="Not Expired"
-                                                    {{ $medicine->availability == 'Not Expired' ? 'selected' : '' }}>
+                                                    {{ $medicine->status == 'Not Expired' ? 'selected' : '' }}>
                                                     Not Expired
                                                 </option>
 
                                                 <option value="Near Expiration"
-                                                    {{ $medicine->availability == 'Near Expiration' ? 'selected' : '' }}>
+                                                    {{ $medicine->status == 'Near Expiration' ? 'selected' : '' }}>
                                                     Near Expiration
                                                 </option>
 
@@ -294,7 +285,7 @@
 
                         <td colspan="7"
                             class="text-center text-muted">
-                            No fruits found.
+                            No medicine found.
                         </td>
 
                     </tr>
@@ -388,16 +379,16 @@
 
                     <div class="mb-3">
 
-                        <label>Stock Quantity</label>
+                        <label>Expiration Date</label>
 
                         <div class="input-group">
 
-                            <input type="number"
-                                   name="stock_quantity"
+                            <input type="date"
+                                   name="expiration_date"
                                    class="form-control"
                                    required>
 
-                            <span class="input-group-text">KG</span>
+                            <span class="input-group-text"></span>
 
                         </div>
 
@@ -405,30 +396,39 @@
 
                     <div class="mb-3">
 
-                        <label>Description</label>
+                        <label>Price</label>
 
-                        <textarea name="description"
-                                  class="form-control"></textarea>
+                        <div class="input-group">
+                            <input type="number"
+                                   step="0.01"
+                                   name="price"
+                                   class="form-control"
+                                   required>
+                        </div>
 
                     </div>
 
                     <div class="mb-3">
 
-                        <label>Availability</label>
+                        <label>Status</label>
 
-                        <select name="availability"
+                        <select name="status"
                                 class="form-control">
 
                             <option value="" disabled selected>
-                                Select Availability
+                                Select Status
                             </option>
 
-                            <option value="Available">
-                                Available
+                            <option value="Expired">
+                                Expired
                             </option>
 
-                            <option value="Out of Stock">
-                                Out of Stock
+                            <option value="Not Expired">
+                                Not Expired
+                            </option>
+
+                            <option value="Near Expired">
+                                Near Expired
                             </option>
 
                         </select>
@@ -440,7 +440,7 @@
                 <div class="modal-footer">
 
                     <button class="btn btn-primary">
-                        Add Fruit
+                        Add Medicine
                     </button>
 
                 </div>

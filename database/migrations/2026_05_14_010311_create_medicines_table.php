@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('medicines', function (Blueprint $table) {
             $table->id();
-            $table->string('med_name');
+            $table->string('medicine_name');
             $table->string('generic_name');
             $table->string('category');
             $table->integer('quantity');

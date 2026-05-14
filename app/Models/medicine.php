@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class medicine extends Model
 {
     protected $fillable = [
-        'med_name',
+        'medicine_name',
         'generic_name',
         'category',
         'quantity',

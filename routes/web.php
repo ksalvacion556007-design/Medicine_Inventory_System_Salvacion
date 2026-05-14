@@ -21,10 +21,10 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/medicines/store', [MedicineController::class, 'store'])
         ->name('medicines.store');
 
-    Route::put('/medicines/update/{id}', [MedicineController::class, 'update'])
+    Route::put('/medicines/update/{medicine}', [MedicineController::class, 'update'])
         ->name('medicines.update');
 
-    Route::delete('/medicines/delete/{id}', [MedicineController::class, 'destroy'])
+    Route::delete('/medicines/delete/{medicine}', [MedicineController::class, 'destroy'])
         ->name('medicines.destroy');
 
 });
@@ -35,12 +35,14 @@ Route::middleware(['auth'])->group(function () {
 
         $query = Medicine::query();
 
-        if(request('category')) {
+        // FILTER BY CATEGORY
+        if (request('category')) {
             $query->where('category', request('category'));
         }
 
-        if(request('availability')) {
-            $query->where('availability', request('availability'));
+        // FILTER BY STATUS
+        if (request('status')) {
+            $query->where('status', request('status'));
         }
 
         $medicines = $query->latest()->get();
@@ -53,12 +55,12 @@ Route::middleware(['auth'])->group(function () {
 
         $query = Medicine::query();
 
-        if(request('category')) {
+        if (request('category')) {
             $query->where('category', request('category'));
         }
 
-        if(request('availability')) {
-            $query->where('availability', request('availability'));
+        if (request('status')) {
+            $query->where('status', request('status'));
         }
 
         $medicines = $query->latest()->get();
@@ -71,6 +73,55 @@ Route::middleware(['auth'])->group(function () {
         return $pdf->download('medicine_reports.pdf');
 
     })->name('reports.pdf');
+
+    Route::get('/export-medicines', function () {
+
+        $medicines = Medicine::all();
+
+        $filename = "medicines.csv";
+
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => "attachment; filename=$filename",
+        ];
+
+        $callback = function () use ($medicines) {
+
+            $file = fopen('php://output', 'w');
+
+            // HEADER ROW
+            fputcsv($file, [
+                'ID',
+                'Medicine Name',
+                'Generic Name',
+                'Category',
+                'Quantity',
+                'Expiration Date',
+                'Price',
+                'Status'
+            ]);
+
+            // DATA ROWS
+            foreach ($medicines as $medicine) {
+
+                fputcsv($file, [
+                    $medicine->id,
+                    $medicine->medicine_name,
+                    $medicine->generic_name,
+                    $medicine->category,
+                    $medicine->quantity,
+                    $medicine->expiration_date,
+                    $medicine->price,
+                    $medicine->status
+                ]);
+            }
+
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
+
+    })->name('medicines.export');
 
 });
 
